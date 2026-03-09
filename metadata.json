@@ -1,0 +1,9 @@
+{
+  "name": "Remix: SONIC INSURGENCY",
+  "description": "A sensor-driven RPG where you weaponize dystopia\u0027s static into resistance beats using Gyro, Bio-metrics, and Proximity.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
