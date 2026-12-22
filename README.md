@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Sonic Insurgency
 
-# Run and deploy your AI Studio app
+A sensor-driven mobile web game: you fight surveillance drones in a dystopian city by turning noise into music. Tilt the phone (gyroscope) to lock onto a drone's signal, make sound into the mic to capture data, and sequence beats to clear the static.
 
-This contains everything you need to run your app locally.
+<!-- Screenshot: add a capture of the running app at docs/screenshot.png and uncomment the line below -->
+<!-- ![Screenshot](docs/screenshot.png) -->
 
-View your app in AI Studio: https://ai.studio/apps/677d1c3d-542c-4c57-9c19-a447b39388a0
+## Features
 
-## Run Locally
+- **Gyroscope aiming** via `DeviceOrientation` (falls back to simulated sensor values on desktop)
+- **Microphone input** via `getUserMedia` to "sample the static"
+- Procedural audio engine (Tone.js synth, filter and noise) with haptic feedback (`navigator.vibrate`)
+- Story engine and "resistance" progression across sectors
+- Combat HUD: drone integrity, bio-metric pulse, signal stability
 
-**Prerequisites:**  Node.js
+## Tech stack
 
+React 19 · TypeScript · Vite 6 · Tailwind CSS 4 · Tone.js · Motion
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Getting started
+
+**Prerequisites:** Node.js 18+.
+
+```bash
+npm install
+npm run dev      # open the printed URL on your phone (same Wi-Fi) for real sensors
+```
+
+Phones only expose motion sensors and the microphone over **HTTPS** (or `localhost`). For on-device testing use a tunnel such as `npx localtunnel --port 3000` or deploy the `dist/` build to any static host (`npm run build`).
+
+## Status
+
+Builds and type-checks cleanly. Runs on desktop with simulated sensors.
+
+**Next steps:** iOS motion-permission prompt (`DeviceOrientationEvent.requestPermission`), a short tutorial level, and removing unused template dependencies (`@google/genai`, `express`, `better-sqlite3`).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
